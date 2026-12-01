@@ -344,7 +344,12 @@ Blend learned "what to try first" habits with "try everything equally". Later, p
 
 ## EVO-0 to EVO-6: a small model whose architecture keeps evolving (A002, plan v2, Track C)
 
-- **Status:** 📝 designed on 1 December 2026 ([A002](../docs/research/A002-continuously-evolving-architecture.md), D-060). Each stage gets its pre-registration before its code. **EVO-0 part 1, the table check, is pre-registered in A002 section 7.**
+- **Status:** 🟡 designed on 1 December 2026 ([A002](../docs/research/A002-continuously-evolving-architecture.md), D-060). Each stage gets its pre-registration before its code.
+- **EVO-0 part 1, done on 1 Dec 2026 (D-061; [result](../docs/research/A002-continuously-evolving-architecture.md#10-evo-0-part-1-result-1-december-2026-the-one-run)):**
+  - **H34 ✅:** evolution with hurdles beat random search on NAS-Bench-NLP's 14,322 designs, regret 0.1952 against 0.2204, paired +0.025 [+0.012, +0.039].
+  - **H35 ❌ and H36 ❌:** evolution's own extra help over the hurdles, and without them, wasn't statistically clear (+0.008 each).
+  - **What it means:** the hurdles do most of the work, so EVO-2 must beat random search *with hurdles*.
+  - **Next:** the twin and seed noise.
 - **The goal:** one model at a fixed size P (10M, embeddings included) keeps learning English and Python. In the background, an evolutionary search over typed programs of about 30 basic operations keeps inventing new designs on 0.6M proxies, and a better design takes over the model's knowledge by distillation. Recurring useful patterns become new building blocks (a motif library, EXP-005's idea applied to models).
 - **The test:** a Transformer++ twin with the same parameters, data and total compute, search included. The claim needs the lead over the twin to keep growing, with a 95% interval excluding 0.
 - **Stages:**

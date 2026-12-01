@@ -1,0 +1,19 @@
+{
+ "designs": 14322,
+ "best_test": 4.362638603136378,
+ "median_full_wall": 8062.994683265686,
+ "budget_full_trainings": 200,
+ "rungs": [
+  5,
+  15,
+  50
+ ],
+ "population": 20,
+ "tournament": 5,
+ "nearest": 10,
+ "seeds": 100,
+ "logs_sha256": "233c453813b25655938983430c0b95e4e012cbfddf191043bd5c50dda67ec7e2",
+ "features_sha256": "85cf5bfd28650ea00c649860d3bdcacfaea7de1b6c4a9d7e483020a6cb3ae7e8",
+ "code_commit": "28fb160ae87553e95dfb9a33432fced63ce8f8ee",
+ "seconds": 76.8
+}

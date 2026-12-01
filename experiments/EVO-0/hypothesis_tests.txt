@@ -1,0 +1,12 @@
+EVO-0 part 1: NAS-Bench-NLP (PTB), 14,322 designs; 100 seeds; budget 200 full trainings each; population 20, tournament 5, 10 nearest; hurdles at epochs [5, 15]
+
+arm       mean regret   median  designs tried
+RS-50          0.2204   0.2284          201.4
+RS+H           0.2032   0.2125          510.9
+AE-50          0.2119   0.2210          174.8
+AE+H           0.1952   0.2210          416.6
+
+Predictions (mean paired difference in regret [95% range]; > 0 means the second arm is better):
+  H34  RS-50 - AE+H: +0.0252  [+0.0118, +0.0390]  PASS
+  H35  RS+H - AE+H: +0.0081  [-0.0045, +0.0210]  FAIL
+  H36  RS-50 - AE-50: +0.0085  [-0.0039, +0.0204]  FAIL

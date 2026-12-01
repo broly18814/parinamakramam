@@ -296,3 +296,34 @@ Before spending weeks of the Mac on evolution, we check that our evolution code 
 - **No exact method swaps an operation's type** while keeping the learned function. Migration by distillation costs compute, and it's charged.
 - **The knowledge ceiling of 2–3.6 bits per parameter is physics, not engineering.** Breadth like a large model's needs the external store and tools (sampling plus tests), which are reported separately from P.
 - **Open-ended novelty is a hypothesis.** It's measured by the motif library's activity statistics against the shadow run, never assumed.
+
+## 10. EVO-0 part 1: result (1 December 2026, the one run)
+
+Run from code `28fb160`, committed before the run. The whole run took 77 seconds on the CPU. Output: [`experiments/EVO-0/hypothesis_tests.txt`](../../experiments/EVO-0/hypothesis_tests.txt); every trial is in `experiments/EVO-0/results/trials.jsonl`. A self-check reproduces the output exactly from the saved trials.
+
+### In plain words
+
+- **Our evolution code works, and beats random search** on the 14,322-design table, with the same budget: the design it finally picks is clearly closer to the best one in the table.
+- **But most of the gain comes from the hurdles,** the "train a little first, keep going only if promising" rule. Random search with the same hurdles did almost as well. Evolution's own extra help was small and not statistically clear here.
+- **What it means for A002:** the hurdles are essential, and the quality of a mutation (how similar a child is to its parent) decides how much evolution adds. Here "similar" was a 10-number fingerprint of each design, which may be only weakly informative. In our real search, children are one small edit away from their parents, which is a much closer kinship.
+
+### The numbers
+
+Regret is test loss above the table's best (lower is better); 100 seeds.
+
+| Arm | Mean regret | Median | Designs tried |
+|---|---|---|---|
+| RS-50 (random, full training) | 0.2204 | 0.2284 | 201.4 |
+| RS+H (random, hurdles) | 0.2032 | 0.2125 | 510.9 |
+| AE-50 (evolution, full training) | 0.2119 | 0.2210 | 174.8 |
+| **AE+H (evolution, hurdles)** | **0.1952** | 0.2210 | 416.6 |
+
+| | Paired difference [95% range] | Verdict | Prior |
+|---|---|---|---|
+| **H34** RS-50 − AE+H (primary) | **+0.0252** [+0.0118, +0.0390] | ✅ PASS | 65% |
+| **H35** RS+H − AE+H | +0.0081 [−0.0045, +0.0210] | ❌ FAIL | 45% |
+| **H36** RS-50 − AE-50 | +0.0085 [−0.0039, +0.0204] | ❌ FAIL | 50% |
+
+**Noticed, not tested:** within the same budget, evolution tried fewer designs than random search (174.8 against 201.4 at full training). Its children were slower to train on average, so it drifted towards bigger designs. **In the real search, the fixed parameter count and the speed objective guard against this drift.**
+
+**By the rule in section 7:** H34 passed, so the search code goes on to EVO-0's next part (the twin at 0.6M and 10M, and seed noise, with MLX 0.32.5). H35's and H36's failures are carried forward as a warning: EVO-2's equal-budget **random-search-with-hurdles arm** is the comparison evolution must beat, not plain random search.
