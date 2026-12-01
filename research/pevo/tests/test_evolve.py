@@ -129,3 +129,17 @@ def test_the_published_evo0_tests_reproduce_from_the_saved_trials(monkeypatch):
 
     assert analysis.main() == (folder / "hypothesis_tests.txt").read_text()
     sys.modules.pop("analysis", None)
+
+
+def test_every_evo0_arm_runs_within_budget_and_the_arms_share_their_random_starts():
+    import run_evo0
+
+    table = landscape(n_side=30, fail_every=10**9)  # no failures, so every design costs the same
+    table.median_full = 50.0                      # 50 one-second epochs, so the budget is 200 x 50
+    rows = {arm: run_evo0.run_trial(table, arm, seed=1) for arm in run_evo0.ARMS}
+    for arm, r in rows.items():
+        assert r["arm"] == arm and r["spent"] <= r["budget"] == 200 * 50.0
+        assert r["regret"] is not None and r["regret"] >= 0
+        assert len(r["incumbent_val_at_quarters"]) == 4
+    assert rows["RS-50"]["designs"] == 200        # full training: exactly 200 designs fit
+    assert run_evo0.run_trial(table, "AE+H", seed=1) == rows["AE+H"]
