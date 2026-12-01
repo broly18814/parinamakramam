@@ -145,6 +145,8 @@ EXP-006 found the phrase book helped no more than guessing twice as long, while 
 
 First we measure what this Mac can really do: a 10-minute training test at each model size. Then the first model experiment has to be useful, not just a demo. We compare how well different "word-splitters" (tokenizers) handle English, Telugu and Hindi, on small models trained from scratch, using only data whose licence allows it. Today's common tokenizers spend about 3 times as many tokens on Telugu as on Hindi, which makes Telugu slower and costlier.
 
+**Changed on 1 December 2026 (D-060): Track C's goal is a continuously evolving architecture,** [A002](../docs/research/A002-continuously-evolving-architecture.md): a fixed-size model whose design keeps evolving from basic operations, tested against a strong twin at equal total compute. EXP-M1 stays first and is amended to the twin's architecture; A001's EXP-A1 to A4 become EVO-0 to EVO-6.
+
 **Changed on 16 November 2026 (D-059): Track C is English and code only.** The founder removed Telugu and Hindi from the model work too. EXP-M1 now compares tokenizers for English text and Python code.
 
 ### In engineering terms

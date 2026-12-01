@@ -3,6 +3,7 @@
 **Plan v2, Track C, step C3** ([PLAN-v2.md](../../governance/PLAN-v2.md), section 5; D-049, D-050, D-059).
 **Status:** design draft, 16 November 2026. Committed **before any code** for it is written and before any data is downloaded. It's frozen only after calibration on the validation split, by the rules in section 6; the test split is scored once, after the freeze.
 **Scope:** English text and Python code only (D-059).
+**Amendment 1** (1 Dec 2026, before any code): the model is A002's twin architecture (end of this file).
 **Words:** see the [Glossary](../GLOSSARY.md). Each section gives the plain version first and the engineering version second.
 
 ---
@@ -227,3 +228,22 @@ Calibration uses the **validation** split only. The test split isn't read until 
 - **The tokenizers are trained on our own mix,** so they're tuned to it. GPT2-REF shows what an off-the-shelf choice gives.
 - **BPB isn't usefulness.** No downstream task is tested here. The A001 experiments and any coding evaluation come later, on the model this experiment picks.
 - **The Python is from 2022.** The future-code set reports how much that matters, but isn't a test.
+
+---
+
+## Amendment 1: the model becomes A002's twin architecture (1 December 2026, before any code or download)
+
+**What changed:** the founder adopted [A002](A002-continuously-evolving-architecture.md) (D-060). Its yardstick is a strong Transformer, the "twin", and every evolved design will share EXP-M1's tokenizer. A tokenizer chosen on a different model could rank differently on the twin.
+
+**The change, for every arm alike.** Section 4.2's model gains five well-tested changes from the public speedrun (R003):
+1. **rotary positions** in place of learned positions;
+2. **QK-norm:** RMS norm on queries and keys;
+3. **squared ReLU** in place of GELU;
+4. **zero-initialised output projections** in attention and the MLP;
+5. **a logit softcap of 30.**
+
+Everything else in section 4.2 stays: tied embeddings, context, batch, AdamW and its schedule. The optimizer stays AdamW; the twin's own optimizer is calibrated in A002's EVO-0. C1's speed measurements still size the runs; calibration rule 4 re-measures each arm's speed anyway.
+
+**Why this is allowed:** nothing has been built, downloaded or measured for EXP-M1, so no result can have prompted it. The predictions H28–H33 and the stop rule are unchanged.
+
+**Also noted:** A002 counts every parameter, embeddings included. EXP-M1's sizes name the model *core*, as before, so its total parameters still vary by vocabulary (section 1's table).

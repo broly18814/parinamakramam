@@ -1,7 +1,7 @@
 # A001: an architecture that keeps learning and evolves its own building blocks
 
 **The brief's deliverables 9 and 11** (three architecture proposals; how discovered building blocks could shape an architecture). Asked for by the founder on 12 November 2026: "we need to create a new architecture which continuously learns and evolving architecture". The plan change is recorded as D-050.
-**Status:** proposal, 12 November 2026. **Nothing here is a result.** Every "better" is a hypothesis until an experiment below has measured it against the baseline at equal compute.
+**Status:** proposal, 12 November 2026. **Superseded on 1 December 2026 by [A002](A002-continuously-evolving-architecture.md) (D-060):** its three proposals become parts of one continuously evolving system, and EXP-A1 to EXP-A4 are replaced by EVO-0 to EVO-6. Kept as a record. **Nothing here is a result.** Every "better" is a hypothesis until an experiment below has measured it against the baseline at equal compute.
 
 **Labels:**
 - **Fact:** a source, or our own measurement.

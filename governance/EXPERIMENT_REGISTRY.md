@@ -342,6 +342,28 @@ Blend learned "what to try first" habits with "try everything equally". Later, p
 
 ---
 
+## EVO-0 to EVO-6: a small model whose architecture keeps evolving (A002, plan v2, Track C)
+
+- **Status:** 📝 designed on 1 December 2026 ([A002](../docs/research/A002-continuously-evolving-architecture.md), D-060). Each stage gets its pre-registration before its code. **EVO-0 part 1, the table check, is pre-registered in A002 section 7.**
+- **The goal:** one model at a fixed size P (10M, embeddings included) keeps learning English and Python. In the background, an evolutionary search over typed programs of about 30 basic operations keeps inventing new designs on 0.6M proxies, and a better design takes over the model's knowledge by distillation. Recurring useful patterns become new building blocks (a motif library, EXP-005's idea applied to models).
+- **The test:** a Transformer++ twin with the same parameters, data and total compute, search included. The claim needs the lead over the twin to keep growing, with a 95% interval excluding 0.
+- **Stages:**
+  - EVO-0: harness, and the search code checked on NAS-Bench-NLP's tables;
+  - EVO-1: rebuild recall from primitives, MQAR;
+  - EVO-2: static search against the twin at 10M;
+  - EVO-3: transfer to 25M;
+  - EVO-4: weight inheritance;
+  - EVO-5: learning forever at fixed size (twin only);
+  - EVO-6: the whole system, about 8 weeks.
+
+  Each stage has a pass rule and a stop rule.
+- **EVO-0 part 1 predictions:** with 100 seeded trials at a budget of 200 full trainings, aging evolution with halving hurdles beats random search (H34, primary); evolution adds to hurdles alone (H35); evolution helps without hurdles (H36).
+- **Priors:** H34 about 65%; an evolved design beating the twin at 10M about 15–20%; the lead growing over time about 10–15%.
+- **Research behind it:** [R003](../docs/research/R003-evolving-architectures/REPORT.md).
+- **Cost:** EVO-0's table check takes minutes on the CPU. EVO-1 to EVO-6 take months of the Mac's nights, ₹0.
+
+---
+
 ## TAMPER-BENCH: a fair public test of tools that catch weakened tests (plan v2, Track A, A1)
 
 - **Status:** ✅ built, sealed and run on 12 November 2026: the one held-out run is done, and the held-out cases are published with the sealed fingerprint. **H-TB1, H-TB2 and H-TB4 pass; H-TB3 fails** (D-051). It replaces BENCH-004 (D-049).

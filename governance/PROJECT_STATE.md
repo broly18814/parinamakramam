@@ -1,6 +1,6 @@
 # Project state: read this first
 
-**Last updated:** 15 November 2026 · **Stage:** week 1 of [plan v2](PLAN-v2.md), approved on 12 November 2026 (D-049), which replaces the original [90-day roadmap](ROADMAP.md) from day 5 onward.
+**Last updated:** 1 December 2026 · **Stage:** week 1 of [plan v2](PLAN-v2.md), approved on 12 November 2026 (D-049), which replaces the original [90-day roadmap](ROADMAP.md) from day 5 onward.
 
 This file says where everything stands right now, so anyone (you, or a new Claude session) can continue without guessing. Words are explained in the [Glossary](../docs/GLOSSARY.md). To learn every idea from zero, use the [course](../docs/LEARN.md) (38 lessons).
 
@@ -160,7 +160,7 @@ Done and current: 1 and 19 to 21 (strategy and plans, in the roadmap and decisio
      - swapped return values.
 
      These join OI-8.
-5. 🟡 **Track C, new architecture (D-050):** [A001](../docs/research/A001-evolving-architecture.md) proposes an architecture that keeps learning and evolves its own building blocks, with experiments EXP-A1 to EXP-A4, each against its simple baseline. Order: EXP-M1 first (data pipeline and baseline), then EXP-A2, A1, A3. ✅ **EXP-M1 designed (16 Nov, [design](../docs/research/EXP-M1-design.md)):** 9 tokenizer arms × 3 seeds at 10M, with equal training time; the baseline and the two best confirmed at 25M; scored in bits per byte on English and Python, H28–H33. **Next:** build it and calibrate it on the validation split.
+5. 🟡 **Track C, a continuously evolving architecture (D-060):** [A002](../docs/research/A002-continuously-evolving-architecture.md) replaces A001. A small model at a fixed size keeps learning, while an evolutionary search over basic operations keeps inventing new designs that take over its knowledge. It's tested against a strong twin given equal total compute. The research is [R003](../docs/research/R003-evolving-architectures/REPORT.md). Stages EVO-0 to EVO-6, each pre-registered before its code. **Now:** EVO-0's table check (H34–H36) on the CPU. **Then:** the twin and seed noise, EXP-M1 (amended to the twin's architecture), and EVO-1. ✅ **EXP-M1 designed (16 Nov, [design](../docs/research/EXP-M1-design.md)):** 9 tokenizer arms × 3 seeds at 10M, with equal training time; the baseline and the two best confirmed at 25M; scored in bits per byte on English and Python, H28–H33. **Next:** build it and calibrate it on the validation split.
    - 🔑 **Founder:** accept The Stack v1 dedup's terms on Hugging Face (https://huggingface.co/datasets/bigcode/the-stack-dedup), or say no, and the design's fallback (GitHub-code-clean) is used.
 5. 🟡 **Track B: EXP-007** ([design](../docs/research/EXP-007-design.md), H23: library × guidance).
    - **Build specification** (14 Nov, [spec](../docs/research/EXP-007-build-spec.md)): it fixes, before any data, how the model sees the code, how its guesses are compared, the exact G3 grammar, block names, and the missing two-level grammar with blocks.
